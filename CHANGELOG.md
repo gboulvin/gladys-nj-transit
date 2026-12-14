@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - First version of the NJ Transit integration (cloud, United States only): one device per station with the minutes before the next departure, its delay, destination and track.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
 
-[Unreleased]: https://github.com/gboulvin/gladys-nj-transit/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-nj-transit/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-nj-transit/releases/tag/v1.1.0
