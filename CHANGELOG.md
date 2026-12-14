@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the NJ Transit integration, created from the Gladys JavaScript template.
+- First version of the NJ Transit integration (cloud, United States only): one device per station with the minutes before the next departure, its delay, destination and track.
+- Scene triggers `train_delayed` and `train_cancelled`, scene actions `refresh_departures` and `get_next_departure`, and the `next_departures` dashboard widget.
+- Configuration test button, and manifest texts, messages and documentation in English, French, German and Spanish.
+
+### Changed
+
+- The integration SDK is already at its latest version (0.16.1): no upgrade needed.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-nj-transit/commits/main

@@ -1,6 +1,6 @@
 # NJ Transit
 
-Intégration NJ Transit pour Gladys Assistant.
+Prochains trains et retards des gares du New Jersey (trains NJ Transit), lus via l'API cloud de NJ Transit. États-Unis uniquement.
 
 ## Installation
 
@@ -10,11 +10,21 @@ Intégration NJ Transit pour Gladys Assistant.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+1. Créez un compte gratuit sur le [portail développeur NJ Transit](https://developer.njtransit.com) et demandez l'accès à l'API des données ferroviaires.
+2. Ouvrez l'onglet **Configuration** et saisissez l'**identifiant** et le **mot de passe** de ce compte.
+3. Saisissez les **codes des gares** à suivre, séparés par des virgules (par exemple `NY` pour New York Penn, `NP` pour Newark Penn, `TR` pour Trenton).
+4. Choisissez l'**intervalle de rafraîchissement** (60 s minimum, 300 s par défaut : l'API NJ Transit limite le nombre de requêtes).
+5. Enregistrez, puis appuyez sur **Tester la connexion NJ Transit**.
 
-## Utilisation
+## Appareils
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Chaque gare devient un appareil avec quatre valeurs en lecture seule : minutes avant le prochain départ, son retard en minutes, sa destination et sa voie. Les trains supprimés sont ignorés.
+
+## Scènes et tableaux de bord
+
+- **Déclencheurs** : _Train en retard_ et _Train supprimé_, avec un filtre de gare et les variables `station_code`, `train`, `destination` (et `delay_minutes`). Un retard est annoncé une fois par train, puis de nouveau s'il augmente de 5 minutes ou plus. La première lecture après un démarrage sert de référence et n'envoie aucun événement.
+- **Actions** : _Actualiser les départs_ (sortie `stations`) et _Obtenir le prochain départ_ (sorties `found`, `minutes`, `delay_minutes`, `destination`, `track`).
+- **Widget** _Prochains trains_ : prochain départ, destination et voie de chaque gare, avec un bouton d'actualisation.
 
 ## Aide
 
