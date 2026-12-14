@@ -3,79 +3,110 @@
   "type": "device",
   "name": "NJ Transit",
   "description": {
-    "en": "Transports du New Jersey",
-    "fr": "Intégration NJ Transit pour Gladys Assistant.",
-    "de": "NJ Transit-Integration für Gladys Assistant.",
-    "es": "Integración de NJ Transit para Gladys Assistant."
+    "en": "Next trains and delays at New Jersey stations",
+    "fr": "Prochains trains et retards des gares du New Jersey",
+    "de": "Nächste Züge und Verspätungen an Bahnhöfen in New Jersey",
+    "es": "Próximos trenes y retrasos en estaciones de Nueva Jersey"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-nj-transit:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-nj-transit/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create a free NJ Transit developer account, then enter its credentials and the codes of the stations to follow (e.g. NY, NP, TR).",
+        "fr": "Créez un compte développeur NJ Transit gratuit, puis saisissez ses identifiants et les codes des gares à suivre (ex. NY, NP, TR).",
+        "de": "Erstellen Sie ein kostenloses NJ-Transit-Entwicklerkonto und geben Sie dessen Zugangsdaten sowie die Codes der Bahnhöfe ein (z. B. NY, NP, TR).",
+        "es": "Cree una cuenta de desarrollador de NJ Transit gratuita e introduzca sus credenciales y los códigos de las estaciones (p. ej. NY, NP, TR)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://developer.njtransit.com",
+          "label": {
+            "en": "NJ Transit developer portal",
+            "fr": "Portail développeur NJ Transit",
+            "de": "NJ-Transit-Entwicklerportal",
+            "es": "Portal de desarrolladores de NJ Transit"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "Developer portal username",
+        "fr": "Identifiant du portail développeur",
+        "de": "Benutzername des Entwicklerportals",
+        "es": "Usuario del portal de desarrolladores"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "stations",
+      "type": "string",
+      "label": {
+        "en": "Station codes",
+        "fr": "Codes des gares",
+        "de": "Bahnhofscodes",
+        "es": "Códigos de estación"
+      },
+      "description": {
+        "en": "Comma-separated codes, one device each.",
+        "fr": "Codes séparés par des virgules, un appareil chacun.",
+        "de": "Durch Kommas getrennte Codes, je ein Gerät.",
+        "es": "Códigos separados por comas, un dispositivo cada uno."
+      },
+      "placeholder": {
+        "en": "e.g. NY,NP,TR",
+        "fr": "ex. NY,NP,TR",
+        "de": "z. B. NY,NP,TR",
+        "es": "p. ej. NY,NP,TR"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often departures are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des départs, en secondes (une minute minimum).",
+        "de": "Wie oft Abfahrten gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las salidas, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +116,278 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the NJ Transit connection",
+        "fr": "Tester la connexion NJ Transit",
+        "de": "NJ-Transit-Verbindung testen",
+        "es": "Probar la conexión con NJ Transit"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "train_delayed",
+      "label": {
+        "en": "Train delayed",
+        "fr": "Train en retard",
+        "de": "Zug verspätet",
+        "es": "Tren retrasado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A train at a followed station is announced late.",
+        "fr": "Un train d'une gare suivie est annoncé en retard.",
+        "de": "Ein Zug an einem beobachteten Bahnhof ist verspätet.",
+        "es": "Un tren de una estación seguida se anuncia con retraso."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "station",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "station_code",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Station code",
+            "fr": "Code de la gare",
+            "de": "Bahnhofscode",
+            "es": "Código de estación"
+          }
+        },
+        {
+          "key": "train",
+          "type": "string",
+          "label": {
+            "en": "Train",
+            "fr": "Train",
+            "de": "Zug",
+            "es": "Tren"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "delay_minutes",
+          "type": "number",
+          "label": {
+            "en": "Delay (min)",
+            "fr": "Retard (min)",
+            "de": "Verspätung (Min.)",
+            "es": "Retraso (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "train_cancelled",
+      "label": {
+        "en": "Train cancelled",
+        "fr": "Train supprimé",
+        "de": "Zug ausgefallen",
+        "es": "Tren cancelado"
+      },
+      "description": {
+        "en": "A train at a followed station is cancelled.",
+        "fr": "Un train d'une gare suivie est supprimé.",
+        "de": "Ein Zug an einem beobachteten Bahnhof fällt aus.",
+        "es": "Un tren de una estación seguida se cancela."
+      },
+      "fields": [
+        {
+          "key": "station",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station_code",
+          "type": "string",
+          "label": {
+            "en": "Station code",
+            "fr": "Code de la gare",
+            "de": "Bahnhofscode",
+            "es": "Código de estación"
+          }
+        },
+        {
+          "key": "train",
+          "type": "string",
+          "label": {
+            "en": "Train",
+            "fr": "Train",
+            "de": "Zug",
+            "es": "Tren"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_departures",
+      "label": {
+        "en": "Refresh departures",
+        "fr": "Actualiser les départs",
+        "de": "Abfahrten aktualisieren",
+        "es": "Actualizar salidas"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the departures of every configured station now.",
+        "fr": "Lit tout de suite les départs de chaque gare configurée.",
+        "de": "Liest jetzt die Abfahrten aller konfigurierten Bahnhöfe.",
+        "es": "Lee ahora las salidas de cada estación configurada."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "stations",
+          "type": "number",
+          "label": {
+            "en": "Stations refreshed",
+            "fr": "Gares actualisées",
+            "de": "Aktualisierte Bahnhöfe",
+            "es": "Estaciones actualizadas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_next_departure",
+      "label": {
+        "en": "Get the next departure",
+        "fr": "Obtenir le prochain départ",
+        "de": "Nächste Abfahrt abrufen",
+        "es": "Obtener la próxima salida"
+      },
+      "description": {
+        "en": "Read a station and return its next train.",
+        "fr": "Lit une gare et renvoie son prochain train.",
+        "de": "Liest einen Bahnhof und gibt den nächsten Zug zurück.",
+        "es": "Lee una estación y devuelve su próximo tren."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "station",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Train found",
+            "fr": "Train trouvé",
+            "de": "Zug gefunden",
+            "es": "Tren encontrado"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le départ",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos hasta la salida"
+          }
+        },
+        {
+          "key": "delay_minutes",
+          "type": "number",
+          "label": {
+            "en": "Delay (min)",
+            "fr": "Retard (min)",
+            "de": "Verspätung (Min.)",
+            "es": "Retraso (min)"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "track",
+          "type": "string",
+          "label": {
+            "en": "Track",
+            "fr": "Voie",
+            "de": "Gleis",
+            "es": "Vía"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "next_departures",
+      "label": {
+        "en": "Next trains",
+        "fr": "Prochains trains",
+        "de": "Nächste Züge",
+        "es": "Próximos trenes"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Next departure, destination and track of each station.",
+        "fr": "Prochain départ, destination et voie de chaque gare.",
+        "de": "Nächste Abfahrt, Ziel und Gleis jedes Bahnhofs.",
+        "es": "Próxima salida, destino y vía de cada estación."
+      },
+      "icon": "train",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["US"]
 }

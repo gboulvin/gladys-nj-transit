@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3d91"/>
+  <rect y="400" width="800" height="134" fill="#082c6b"/>
+  <rect y="410" width="800" height="8" fill="#f26b21"/>
+  <g fill="#c9d4e8">
+    <rect x="0" y="470" width="800" height="6"/>
+    <rect x="0" y="495" width="800" height="6"/>
+  </g>
+  <g transform="translate(400 195)">
+    <rect x="-130" y="-70" width="260" height="130" rx="34" fill="#ffffff"/>
+    <rect x="-105" y="-48" width="92" height="52" rx="10" fill="#0b3d91"/>
+    <rect x="13" y="-48" width="92" height="52" rx="10" fill="#0b3d91"/>
+    <rect x="-130" y="18" width="260" height="14" fill="#f26b21"/>
+    <circle cx="-72" cy="46" r="9" fill="#ffd2b3"/>
+    <circle cx="72" cy="46" r="9" fill="#ffd2b3"/>
+    <rect x="-8" y="-100" width="16" height="30" fill="#c9d4e8"/>
+  </g>
+  <text x="400" y="352" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">NJ Transit</text>
+  <text x="400" y="392" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#ffd2b3">Gladys Assistant</text>
+</svg>
