@@ -1,6 +1,6 @@
 {
   "name": "gladys-nj-transit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "NJ Transit (New Jersey rail departures and delays) integration for Gladys Assistant.",
   "type": "module",

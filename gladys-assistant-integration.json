@@ -8,8 +8,8 @@
     "de": "Nächste Züge und Verspätungen an Bahnhöfen in New Jersey",
     "es": "Próximos trenes y retrasos en estaciones de Nueva Jersey"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-nj-transit:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/gboulvin/gladys-nj-transit:1.1.1",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-nj-transit/main/cover.png",
   "categories": ["transport"],
