@@ -10,19 +10,23 @@ export const BASE_URL = 'https://raildata.njtransit.com/api/TrainData';
 const TIME_ZONE = 'America/New_York';
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
+// Built once: each Intl.DateTimeFormat holds native memory the GC does not
+// see, and this runs for every departure of every poll.
+const NEW_YORK_PARTS = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIME_ZONE,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+});
+
 /** Epoch ms of a wall-clock time expressed in the New York time zone. */
 export function newYorkWallClockToEpoch(y, mo, d, h, mi, s) {
   const guess = Date.UTC(y, mo, d, h, mi, s);
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: TIME_ZONE,
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-    second: 'numeric',
-  }).formatToParts(new Date(guess));
+  const parts = NEW_YORK_PARTS.formatToParts(new Date(guess));
   const get = (type) => Number(parts.find((p) => p.type === type).value);
   const asUtc = Date.UTC(
     get('year'),
